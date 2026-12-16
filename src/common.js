@@ -28,12 +28,37 @@ function setLang(l) {
   const u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u);
 }
 document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+/* ---------- input type: touch screen (iPad) vs keyboard & mouse. Override with ?input=touch|keys ---------- */
+const IS_TOUCH = (() => {
+  const q = new URLSearchParams(location.search).get('input');
+  if (q === 'touch') return true; if (q === 'keys') return false;
+  const ua = navigator.userAgent || '';
+  const iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1; // iPadOS reports as a Mac
+  return /iPad|iPhone|Android/.test(ua) || iPadOS || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0);
+})();
+if (IS_TOUCH) document.documentElement.classList.add('touch');
+document.addEventListener('DOMContentLoaded', () => { if (IS_TOUCH) document.body.classList.add('touch'); });
+// block pinch-zoom / double-tap zoom / page bounce during the tests (iOS Safari ignores user-scalable=no)
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || document.getElementById('stage')?.classList.contains('active')) e.preventDefault(); }, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+document.addEventListener('contextmenu', e => { if (document.getElementById('stage')?.classList.contains('active')) e.preventDefault(); });
+function goFullscreen() {
+  const d = document.documentElement;
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  try { const r = (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d); if (r && r.catch) r.catch(() => { }); } catch (e) { }
+}
+function unlockAudio() { try { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === 'suspended') _ac.resume(); const b = _ac.createBuffer(1, 1, 22050), src = _ac.createBufferSource(); src.buffer = b; src.connect(_ac.destination); src.start(0); } catch (e) { } }
 const fmtMs = x => (x == null || isNaN(x)) ? '—' : Math.round(x).toLocaleString(LOCALE[LANG]);
 const K = k => `<span class="key">${k}</span>`;
 
 const COMMON_TXT = {
   vi: {
-    continue: 'Tiếp tục', spaceKey: 'Cách', orSpace: p => `(hoặc nhấn phím ${K(p.k)})`,
+    continue: 'Tiếp tục', spaceKey: 'Cách', orSpace: p => `(hoặc nhấn phím ${K(p.k)})`, orSpace_t: '',
+    restOver_t: 'Hết giờ nghỉ. Khi sẵn sàng, hãy chạm vào nút bên dưới.',
+    ipadTip: ' iPad: tắt Chế độ nguồn điện thấp, đặt Tự động khóa = Không bao giờ, nên bật Truy cập được hướng dẫn (Guided Access) hoặc mở từ biểu tượng trên Màn hình chính để toàn màn hình.',
+    rwarn_t: 'Màn hình đang chạy dưới 60 Hz – trên iPad hãy tắt Chế độ nguồn điện thấp rồi tải lại trang.',
+    share: '📤 Chia sẻ / Lưu vào Tệp',
     restTitle: 'Nghỉ giải lao', restDone: p => `Bạn đã hoàn thành <b>${p.d}/${p.t}</b> phần. Làm tốt lắm!`,
     restRelax: 'Hãy thả lỏng, chớp mắt, nhìn ra xa và hít thở sâu.', seconds: 'giây',
     restOver: 'Hết giờ nghỉ. Khi sẵn sàng, hãy bấm nút hoặc nhấn phím Cách.', ready: 'Tôi đã sẵn sàng – Tiếp tục',
@@ -57,7 +82,11 @@ const COMMON_TXT = {
     score: 'Số câu đúng (điểm)', rtCorrect: 'RT trung bình (câu đúng)', rtAll: 'RT trung bình (mọi câu)',
   },
   en: {
-    continue: 'Continue', spaceKey: 'Space', orSpace: p => `(or press ${K(p.k)})`,
+    continue: 'Continue', spaceKey: 'Space', orSpace: p => `(or press ${K(p.k)})`, orSpace_t: '',
+    restOver_t: 'The break is over. When you are ready, tap the button below.',
+    ipadTip: ' iPad: turn off Low Power Mode, set Auto-Lock to Never, and preferably use Guided Access or open the suite from its Home Screen icon for full screen.',
+    rwarn_t: 'The screen is running below 60 Hz – on iPad, turn off Low Power Mode and reload the page.',
+    share: '📤 Share / Save to Files',
     restTitle: 'Take a break', restDone: p => `You have completed <b>${p.d}/${p.t}</b> parts. Well done!`,
     restRelax: 'Relax, blink, look into the distance and take a deep breath.', seconds: 'seconds',
     restOver: 'The break is over. When you are ready, click the button or press Space.', ready: "I'm ready – Continue",
@@ -81,7 +110,11 @@ const COMMON_TXT = {
     score: 'Correct (score)', rtCorrect: 'Mean RT (correct)', rtAll: 'Mean RT (all)',
   },
   zh: {
-    continue: '继续', spaceKey: '空格', orSpace: p => `（或按 ${K(p.k)} 键）`,
+    continue: '继续', spaceKey: '空格', orSpace: p => `（或按 ${K(p.k)} 键）`, orSpace_t: '',
+    restOver_t: '休息结束。准备好后，请点击下方按钮。',
+    ipadTip: ' iPad：请关闭低电量模式，将自动锁定设为“永不”，建议开启“引导式访问”或从主屏幕图标打开以全屏显示。',
+    rwarn_t: '屏幕刷新率低于 60 Hz —— 在 iPad 上请关闭低电量模式后重新加载页面。',
+    share: '📤 共享 / 存储到“文件”',
     restTitle: '休息一下', restDone: p => `您已完成 <b>${p.d}/${p.t}</b> 部分，做得很好！`,
     restRelax: '请放松，眨眨眼，望向远处，深呼吸。', seconds: '秒',
     restOver: '休息结束。准备好后，请点击按钮或按空格键。', ready: '我准备好了 – 继续',
@@ -107,7 +140,8 @@ const COMMON_TXT = {
 };
 function t(key, p = {}) {
   const T = (typeof TXT !== 'undefined' ? TXT : {});
-  let v = T[LANG]?.[key] ?? COMMON_TXT[LANG]?.[key] ?? T.vi?.[key] ?? COMMON_TXT.vi[key];
+  const look = k => T[LANG]?.[k] ?? COMMON_TXT[LANG]?.[k] ?? T.vi?.[k] ?? COMMON_TXT.vi[k];
+  let v = (IS_TOUCH ? look(key + '_t') : undefined) ?? look(key);
   if (v == null) return key;
   return typeof v === 'function' ? v(p) : v;
 }
@@ -186,7 +220,7 @@ async function message({ title = '', html = '', button }) {
   const m = $('#msg');
   m.innerHTML = `<div class="card">${title ? `<h2>${title}</h2>` : ''}<div>${html}</div>
     <div class="row end" style="margin-top:28px"><button class="btn" id="msgBtn">${button || t('continue')} ➜</button></div>
-    <p class="sub" style="text-align:right;margin:10px 0 0">${t('orSpace', { k: t('spaceKey') })}</p></div>`;
+    ${t('orSpace', { k: t('spaceKey') }) ? `<p class="sub" style="text-align:right;margin:10px 0 0">${t('orSpace', { k: t('spaceKey') })}</p>` : ''}</div>`;
   showScreen('msg'); $('#msgBtn').focus();
   await waitKeyOrClick($('#msgBtn'));
 }
@@ -244,14 +278,14 @@ function buildIntro(specFn) {
       <div class="researcher" id="rinfo">${t('checking')}</div></div>`;
     Object.entries(keep).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
     $('#langSel').onchange = e => { setLang(e.target.value); render(); };
-    $('#fsBtn').onclick = () => { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (() => { })).call(d); };
+    $('#fsBtn').onclick = goFullscreen;
     showRinfo();
     bind();
   };
   const showRinfo = () => {
     if (hz == null) return;
     $('#rinfo').innerHTML = t('rinfo', { hz, fm: r1(S.frameMs) }) +
-      (TEST_META.frameCritical && Math.abs(hz - 60) > 3 ? `<b style="color:var(--bad)">${t('rwarn')}</b>` : '') + t('rdl');
+      (TEST_META.frameCritical && hz < 57 ? `<b style="color:var(--bad)">${t('rwarn')}</b>` : TEST_META.frameCritical && Math.abs(hz - 60) > 3 ? `<b style="color:var(--bad)">${COMMON_TXT[LANG].rwarn}</b>` : '') + t('rdl') + (IS_TOUCH ? t('ipadTip') : '');
   };
   let resolveFn;
   const bind = () => {
@@ -259,7 +293,7 @@ function buildIntro(specFn) {
       const v = $('#pid').value.trim();
       if (!v) { $('#pid').focus(); $('#pid').style.borderColor = 'var(--bad)'; return; }
       S.pid = v; S.startedISO = new Date().toISOString(); S.tSession = now(); S.running = true;
-      const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => { });
+      unlockAudio(); goFullscreen();
       resolveFn();
     };
     $('#startBtn').onclick = go;
@@ -288,8 +322,12 @@ function timeStats() {
 }
 
 /* ---------- export ---------- */
-function download(name, text, type) {
-  const b = new Blob([text], { type }); const a = document.createElement('a');
+async function download(name, text, type) {
+  const b = new Blob([text], { type });
+  if (IS_TOUCH && navigator.canShare) { // iPad: share sheet → Save to Files / AirDrop / Mail
+    try { const f = new File([b], name, { type }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
   a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }

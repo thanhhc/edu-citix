@@ -23,6 +23,15 @@ const TXT = {
       <li>Hình chỉ hiện trong <b>1 giây</b>, hãy trả lời <b>nhanh và chính xác</b> nhất có thể.</li></ol>
       <div class="demo"><figure>${p.d1}Mũi tên giữa chỉ PHẢI → nhấn ${K(2)}</figure><figure>${p.d2}Mũi tên giữa chỉ TRÁI → nhấn ${K(1)}</figure></div>
       <p>Đầu tiên bạn sẽ <b>làm thử ${p.n} lượt</b> (có báo đúng/sai), sau đó mới vào bài chính.</p>`,
+    body_t: p => `<ol class="steps">
+      <li>Giữa màn hình sẽ hiện dấu <b>+</b>. Hãy luôn nhìn vào giữa màn hình.</li>
+      <li>Sau đó xuất hiện <b>một hàng 5 mũi tên</b>. Bạn <b>chỉ quan tâm mũi tên ở chính giữa</b>, bỏ qua các mũi tên hai bên.</li>
+      <li>Mũi tên giữa chỉ sang <b>TRÁI</b> → chạm nút <b>← TRÁI</b> (góc dưới bên trái). Chỉ sang <b>PHẢI</b> → chạm nút <b>PHẢI →</b> (góc dưới bên phải).</li>
+      <li>Hình chỉ hiện trong <b>1 giây</b>, hãy trả lời <b>nhanh và chính xác</b> nhất có thể. Đặt sẵn hai ngón tay gần hai nút.</li></ol>
+      <div class="demo"><figure>${p.d1}Mũi tên giữa chỉ PHẢI → chạm <b>PHẢI →</b></figure><figure>${p.d2}Mũi tên giữa chỉ TRÁI → chạm <b>← TRÁI</b></figure></div>
+      <p>Đầu tiên bạn sẽ <b>làm thử ${p.n} lượt</b> (có báo đúng/sai), sau đó mới vào bài chính.</p>`,
+    prIntro_t: '<p>Đặt hai ngón tay (hoặc hai ngón cái) sẵn gần nút <b>← TRÁI</b> và <b>PHẢI →</b> ở hai góc dưới màn hình.</p><p>Nhớ: chỉ nhìn <b>mũi tên ở giữa</b>.</p>',
+    keyHint_t: '', bL: 'TRÁI', bR: 'PHẢI',
     lookCentre: 'Nhìn vào dấu + ở giữa', keyHint: `${K(1)} mũi tên giữa chỉ sang TRÁI &nbsp;&nbsp; ${K(2)} chỉ sang PHẢI`,
     tooSlow: 'Chưa kịp trả lời – hãy nhanh hơn một chút', wrongCentre: '✗ Chưa đúng – chỉ nhìn mũi tên Ở GIỮA',
     prIntro: `<p>Đặt ngón tay lên phím ${K(1)} và ${K(2)}.</p><p>Nhớ: chỉ nhìn <b>mũi tên ở giữa</b>.</p>`,
@@ -41,6 +50,15 @@ const TXT = {
       <li>The picture is shown for only <b>1 second</b>, so answer as <b>quickly and accurately</b> as you can.</li></ol>
       <div class="demo"><figure>${p.d1}Middle arrow points RIGHT → press ${K(2)}</figure><figure>${p.d2}Middle arrow points LEFT → press ${K(1)}</figure></div>
       <p>First you will do <b>${p.n} practice trials</b> (with feedback), then the main test.</p>`,
+    body_t: p => `<ol class="steps">
+      <li>A <b>+</b> sign appears in the middle of the screen. Always keep your eyes on the centre.</li>
+      <li>Then <b>a row of 5 arrows</b> appears. <b>Only pay attention to the arrow in the very middle</b> and ignore the arrows on both sides.</li>
+      <li>If the middle arrow points <b>LEFT</b> → tap the <b>← LEFT</b> button (bottom left). If it points <b>RIGHT</b> → tap <b>RIGHT →</b> (bottom right).</li>
+      <li>The picture is shown for only <b>1 second</b>, so answer as <b>quickly and accurately</b> as you can. Keep two fingers ready near the buttons.</li></ol>
+      <div class="demo"><figure>${p.d1}Middle arrow points RIGHT → tap <b>RIGHT →</b></figure><figure>${p.d2}Middle arrow points LEFT → tap <b>← LEFT</b></figure></div>
+      <p>First you will do <b>${p.n} practice trials</b> (with feedback), then the main test.</p>`,
+    prIntro_t: '<p>Keep two fingers (or both thumbs) ready near the <b>← LEFT</b> and <b>RIGHT →</b> buttons in the bottom corners.</p><p>Remember: look only at the <b>middle arrow</b>.</p>',
+    keyHint_t: '', bL: 'LEFT', bR: 'RIGHT',
     lookCentre: 'Look at the + in the centre', keyHint: `${K(1)} middle arrow points LEFT &nbsp;&nbsp; ${K(2)} points RIGHT`,
     tooSlow: 'Too slow – please answer a little faster', wrongCentre: '✗ Not correct – look only at the MIDDLE arrow',
     prIntro: `<p>Place your fingers on keys ${K(1)} and ${K(2)}.</p><p>Remember: look only at the <b>middle arrow</b>.</p>`,
@@ -59,6 +77,15 @@ const TXT = {
       <li>图片只显示 <b>1 秒</b>，请尽量<b>又快又准</b>地作答。</li></ol>
       <div class="demo"><figure>${p.d1}中间箭头指向右 → 按 ${K(2)}</figure><figure>${p.d2}中间箭头指向左 → 按 ${K(1)}</figure></div>
       <p>首先进行 <b>${p.n} 次练习</b>（会提示对错），然后进入正式测试。</p>`,
+    body_t: p => `<ol class="steps">
+      <li>屏幕中央会出现 <b>+</b> 号，请始终注视屏幕中央。</li>
+      <li>随后会出现<b>一排 5 个箭头</b>。<b>只看正中间的箭头</b>，忽略两侧的箭头。</li>
+      <li>中间箭头指向<b>左</b> → 点击左下角的 <b>← 左</b> 按钮；指向<b>右</b> → 点击右下角的 <b>右 →</b> 按钮。</li>
+      <li>图片只显示 <b>1 秒</b>，请尽量<b>又快又准</b>地作答。请把两根手指放在按钮附近准备好。</li></ol>
+      <div class="demo"><figure>${p.d1}中间箭头指向右 → 点击 <b>右 →</b></figure><figure>${p.d2}中间箭头指向左 → 点击 <b>← 左</b></figure></div>
+      <p>首先进行 <b>${p.n} 次练习</b>（会提示对错），然后进入正式测试。</p>`,
+    prIntro_t: '<p>请把两根手指（或两个拇指）放在屏幕下方两角的 <b>← 左</b> 和 <b>右 →</b> 按钮附近。</p><p>记住：只看<b>中间的箭头</b>。</p>',
+    keyHint_t: '', bL: '左', bR: '右',
     lookCentre: '请注视中央的 + 号', keyHint: `${K(1)} 中间箭头指向左 &nbsp;&nbsp; ${K(2)} 指向右`,
     tooSlow: '未及时作答 – 请再快一点', wrongCentre: '✗ 不正确 – 只看中间的箭头',
     prIntro: `<p>请将手指放在 ${K(1)} 和 ${K(2)} 键上。</p><p>记住：只看<b>中间的箭头</b>。</p>`,
@@ -68,14 +95,18 @@ const TXT = {
     cCond: '条件', cStim: '刺激', cDir: '中间箭头',
   },
 };
-const imgTag = (k, w = 'min(72vw,760px)') => `<img src="${ASSETS[STIM[k].img]}" style="width:${w};height:auto;display:block" alt="">`;
+const imgTag = (k, w = 'min(80vw,760px)') => `<img src="${ASSETS[STIM[k].img]}" style="width:${w};height:auto;display:block" alt="">`;
 
+// Touch screens: two large answer buttons stay in the bottom corners during every trial (1 = left, 2 = right)
+const touchBar = () => IS_TOUCH ? `<div class="touchbar"><button class="tbtn" data-v="1"><span class="arr">←</span>${t('bL')}</button><button class="tbtn" data-v="2"><span class="arr">→</span>${t('bR')}</button></div>` : '';
 async function trial(k, practice) {
-  stage(`<div class="fix">+</div><div class="hint">${t('lookCentre')}</div>`);
+  stage(`<div class="fix">+</div><div class="hint">${t('lookCentre')}</div>${touchBar()}`);
   await holdMs(CFG.fixMs);
-  stage(`${imgTag(k)}<div class="hint">${t('keyHint')}</div>`);
+  stage(`${imgTag(k)}${t('keyHint') ? `<div class="hint">${t('keyHint')}</div>` : ''}${touchBar()}`);
+  const btns = [...document.querySelectorAll('.tbtn')];
   const onset = await nextFrame();
-  const r = await waitResponse({ keys: { '1': 1, '2': 2 }, timeout: CFG.stimMs, onset });
+  const r = await waitResponse({ keys: { '1': 1, '2': 2 }, els: btns.map(el => ({ el, value: +el.dataset.v })), timeout: CFG.stimMs, onset });
+  const hit = btns.find(b => +b.dataset.v === r.resp); if (hit) { hit.classList.add('hit'); await sleep(80); }
   stage('');
   const s = STIM[k]; const acc = r.resp === s.cresp ? 1 : 0;
   if (practice) {

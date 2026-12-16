@@ -69,6 +69,11 @@ const TXT = {
   },
 };
 
+// touch-screen wording of the intro
+['vi', 'en', 'zh'].forEach(l => {
+  const sw = { vi: [['Dùng <b>chuột</b> bấm vào', 'Dùng <b>ngón tay</b> chạm vào'], ['bấm', 'chạm']], en: [['Use the <b>mouse</b> to click', 'Use your <b>finger</b> to tap'], ['click', 'tap']], zh: [['请用<b>鼠标</b>', '请用<b>手指</b>'], ['点击', '点击']] }[l];
+  TXT[l].body_t = p => sw.reduce((h, [a, b]) => h.split(a).join(b), TXT[l].body(p));
+});
 function labelsFor(type, n) {
   if (type === 'A') return Array.from({ length: n }, (_, i) => String(i + 1));
   const L = letters(); const out = []; let d = 1, l = 0; while (out.length < n) { out.push(out.length % 2 === 0 ? String(d++) : L[l++]); } return out;
@@ -90,11 +95,14 @@ function layout(n, seed) {
 
 function runBoard(type, n, seed, practice) {
   return new Promise(async resolve => {
-    const labels = labelsFor(type, n), pts = layout(n, seed);
+    // Portrait screens (e.g. iPad held upright): the same layout is transposed (x↔y) so circles stay as large as possible.
+    const portrait = innerHeight > innerWidth;
+    const labels = labelsFor(type, n), pts = layout(n, seed).map(p => portrait ? { x: p.y, y: p.x } : p);
+    const vw = portrait ? VB.h : VB.w, vh = portrait ? VB.w : VB.h;
     const seqTxt = type === 'A' ? '1 → 2 → 3 → 4 …' : '1 → A → 2 → B → 3 → C …';
     stage(`<div style="position:fixed;top:0;left:0;right:0;height:96px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--line);background:var(--bg)">
         <div id="tmtHead" style="font-size:30px;font-weight:700">${practice ? t('prHead') : ''}${t('head')} <span style="color:var(--pri)">${seqTxt}</span></div></div>
-      <svg id="board" viewBox="0 0 ${VB.w} ${VB.h}" style="position:fixed;top:104px;left:1vw;width:98vw;height:calc(100vh - 112px)" preserveAspectRatio="xMidYMid meet">
+      <svg id="board" viewBox="0 0 ${vw} ${vh}" style="position:fixed;top:104px;left:1vw;width:98vw;height:calc(100vh - 112px);height:calc(100dvh - 112px)" preserveAspectRatio="xMidYMid meet">
         <g id="lines"></g><g id="nodes">${pts.map((p, i) => `
           <g class="node" data-i="${i}" style="cursor:pointer">
             <circle cx="${p.x}" cy="${p.y}" r="${VB.r}" fill="#fff" stroke="#1B1B1B" stroke-width="4"></circle>
@@ -122,7 +130,7 @@ function runBoard(type, n, seed, practice) {
           setNode(i - 1, '#E4EEF8', '#6C8FB3');
         }
         next++;
-        if (next === n) { document.removeEventListener('pointerdown', handler); setTimeout(() => resolve({ timeMs: Math.round(tt), errors, clicks, labels, pts }), 400); }
+        if (next === n) { document.removeEventListener('pointerdown', handler); setTimeout(() => resolve({ timeMs: Math.round(tt), errors, clicks, labels, pts, orientation: portrait ? 'portrait' : 'landscape' }), 400); }
       } else {
         errors++; beep(220, 260, 0.3); clicks.push({ label: labels[i], t: Math.round(tt), ok: 'wrong' });
         setNode(i, '#FBE4E2', '#B3261E', 6); setTimeout(() => { if (i >= next) setNode(i, '#fff'); }, 700);
@@ -156,7 +164,7 @@ function runBoard(type, n, seed, practice) {
     });
     await countdown();
     const r = await runBoard(type, CFG.nodes, CFG.seeds[b], false);
-    rows.push({ block: b + 1, type: 'TMT-' + type, timeMs: r.timeMs, errors: r.errors, nClicks: r.clicks.length, clicks: r.clicks, labels: r.labels, positions: r.pts });
+    rows.push({ block: b + 1, type: 'TMT-' + type, timeMs: r.timeMs, errors: r.errors, nClicks: r.clicks.length, clicks: r.clicks, labels: r.labels, positions: r.pts, orientation: r.orientation });
     if (b < CFG.order.length - 1) await restScreen(CFG.restSec, b + 1, CFG.order.length);
   }
   markMainEnd();

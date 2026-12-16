@@ -42,7 +42,15 @@ for fname, code, js, folder, prelude, frame in TESTS:
     test_js = (SRC / 'tests' / js).read_text(encoding='utf-8')
     html = f'''<!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CITIX Edu">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="robots" content="noindex">
 <title>{code}</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">

@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CITIX Edu">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="robots" content="noindex">
 <title>UFOV2D</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -14,7 +22,7 @@
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,"Noto Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif;
   font-size:26px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.screen{display:none;min-height:100vh;width:100%}
+.screen{display:none;min-height:100vh;min-height:100dvh;width:100%}
 .screen.active{display:flex}
 .center-col{flex-direction:column;align-items:center;justify-content:center;padding:32px 24px}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:40px 48px;max-width:1100px;width:100%;
@@ -28,10 +36,10 @@ ol.steps li,ul.steps li{margin:0 0 12px}
 b,strong{font-weight:700}
 .btn{font:inherit;font-size:30px;font-weight:700;min-height:76px;padding:12px 40px;border-radius:14px;border:3px solid var(--pri);
   background:var(--pri);color:var(--pri-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px}
-.btn:hover{background:var(--pri-dark);border-color:var(--pri-dark)}
+@media (hover:hover){.btn:hover{background:var(--pri-dark);border-color:var(--pri-dark)}}
 .btn:focus-visible{outline:4px solid #F2B600;outline-offset:3px}
 .btn.secondary{background:#fff;color:var(--pri)}
-.btn.secondary:hover{background:#EEF4FB}
+@media (hover:hover){.btn.secondary:hover{background:#EEF4FB}}
 .btn.small{font-size:22px;min-height:56px;padding:8px 24px}
 .btn[disabled]{opacity:.35;cursor:not-allowed}
 .row{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
@@ -59,7 +67,7 @@ b,strong{font-weight:700}
 .feedback.bad{color:var(--bad);background:var(--bad-bg)}
 .choice-row{display:flex;gap:6vw;align-items:flex-end;justify-content:center}
 .choice{background:#fff;border:4px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
-.choice:hover{border-color:var(--pri)}
+@media (hover:hover){.choice:hover{border-color:var(--pri)}}
 .choice .lab{font-size:30px;font-weight:800}
 .choice.picked{border-color:var(--pri);background:#EEF4FB}
 /* rest */
@@ -87,12 +95,32 @@ table.res tr.bad td{background:#FFF5F4}
 #topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:none;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;
   background:rgba(251,248,242,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
 .backlink{font-size:22px;font-weight:700;color:var(--pri);text-decoration:none;padding:8px 4px}
-.backlink:hover{text-decoration:underline}
+@media (hover:hover){.backlink:hover{text-decoration:underline}}
 .langpick{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--muted)}
 .langpick select{font:inherit;font-size:22px;font-weight:700;color:var(--ink);padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
 .langpick select:focus{outline:4px solid #F2B600}
 #intro{padding-top:96px}
 select{font:inherit}
+
+/* ===== Touch / iPad ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.btn,.choice,.posbtn,.node,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#stage{touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+.btn:active{transform:scale(.98)}
+.choice:active{border-color:var(--pri);background:#EEF4FB}
+.posbtn:active{background:#E4EEF8 !important}
+.tablewrap{-webkit-overflow-scrolling:touch}
+/* big on-screen answer buttons (Flanker on touch screens) */
+.touchbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:24px;padding:0 max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
+.tbtn{flex:0 0 min(34vw,360px);height:min(20vh,170px);border-radius:24px;border:4px solid #1B1B1B;background:#fff;color:#1B1B1B;
+  font:inherit;font-size:clamp(30px,4.2vw,44px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.1;touch-action:manipulation}
+.tbtn .arr{font-size:clamp(48px,7vw,80px);line-height:1}
+.tbtn:active,.tbtn.hit{background:#DCE9F7;border-color:var(--pri)}
+.hint,.topinfo{pointer-events:none}
+body.touch .hint{bottom:auto;top:18px}
+body.touch #stage .hint.keep{top:auto;bottom:22px}
 </style></head>
 <body>
 <div id="topbar"></div>
@@ -137,12 +165,37 @@ function setLang(l) {
   const u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u);
 }
 document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+/* ---------- input type: touch screen (iPad) vs keyboard & mouse. Override with ?input=touch|keys ---------- */
+const IS_TOUCH = (() => {
+  const q = new URLSearchParams(location.search).get('input');
+  if (q === 'touch') return true; if (q === 'keys') return false;
+  const ua = navigator.userAgent || '';
+  const iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1; // iPadOS reports as a Mac
+  return /iPad|iPhone|Android/.test(ua) || iPadOS || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0);
+})();
+if (IS_TOUCH) document.documentElement.classList.add('touch');
+document.addEventListener('DOMContentLoaded', () => { if (IS_TOUCH) document.body.classList.add('touch'); });
+// block pinch-zoom / double-tap zoom / page bounce during the tests (iOS Safari ignores user-scalable=no)
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || document.getElementById('stage')?.classList.contains('active')) e.preventDefault(); }, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+document.addEventListener('contextmenu', e => { if (document.getElementById('stage')?.classList.contains('active')) e.preventDefault(); });
+function goFullscreen() {
+  const d = document.documentElement;
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  try { const r = (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d); if (r && r.catch) r.catch(() => { }); } catch (e) { }
+}
+function unlockAudio() { try { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === 'suspended') _ac.resume(); const b = _ac.createBuffer(1, 1, 22050), src = _ac.createBufferSource(); src.buffer = b; src.connect(_ac.destination); src.start(0); } catch (e) { } }
 const fmtMs = x => (x == null || isNaN(x)) ? '—' : Math.round(x).toLocaleString(LOCALE[LANG]);
 const K = k => `<span class="key">${k}</span>`;
 
 const COMMON_TXT = {
   vi: {
-    continue: 'Tiếp tục', spaceKey: 'Cách', orSpace: p => `(hoặc nhấn phím ${K(p.k)})`,
+    continue: 'Tiếp tục', spaceKey: 'Cách', orSpace: p => `(hoặc nhấn phím ${K(p.k)})`, orSpace_t: '',
+    restOver_t: 'Hết giờ nghỉ. Khi sẵn sàng, hãy chạm vào nút bên dưới.',
+    ipadTip: ' iPad: tắt Chế độ nguồn điện thấp, đặt Tự động khóa = Không bao giờ, nên bật Truy cập được hướng dẫn (Guided Access) hoặc mở từ biểu tượng trên Màn hình chính để toàn màn hình.',
+    rwarn_t: 'Màn hình đang chạy dưới 60 Hz – trên iPad hãy tắt Chế độ nguồn điện thấp rồi tải lại trang.',
+    share: '📤 Chia sẻ / Lưu vào Tệp',
     restTitle: 'Nghỉ giải lao', restDone: p => `Bạn đã hoàn thành <b>${p.d}/${p.t}</b> phần. Làm tốt lắm!`,
     restRelax: 'Hãy thả lỏng, chớp mắt, nhìn ra xa và hít thở sâu.', seconds: 'giây',
     restOver: 'Hết giờ nghỉ. Khi sẵn sàng, hãy bấm nút hoặc nhấn phím Cách.', ready: 'Tôi đã sẵn sàng – Tiếp tục',
@@ -166,7 +219,11 @@ const COMMON_TXT = {
     score: 'Số câu đúng (điểm)', rtCorrect: 'RT trung bình (câu đúng)', rtAll: 'RT trung bình (mọi câu)',
   },
   en: {
-    continue: 'Continue', spaceKey: 'Space', orSpace: p => `(or press ${K(p.k)})`,
+    continue: 'Continue', spaceKey: 'Space', orSpace: p => `(or press ${K(p.k)})`, orSpace_t: '',
+    restOver_t: 'The break is over. When you are ready, tap the button below.',
+    ipadTip: ' iPad: turn off Low Power Mode, set Auto-Lock to Never, and preferably use Guided Access or open the suite from its Home Screen icon for full screen.',
+    rwarn_t: 'The screen is running below 60 Hz – on iPad, turn off Low Power Mode and reload the page.',
+    share: '📤 Share / Save to Files',
     restTitle: 'Take a break', restDone: p => `You have completed <b>${p.d}/${p.t}</b> parts. Well done!`,
     restRelax: 'Relax, blink, look into the distance and take a deep breath.', seconds: 'seconds',
     restOver: 'The break is over. When you are ready, click the button or press Space.', ready: "I'm ready – Continue",
@@ -190,7 +247,11 @@ const COMMON_TXT = {
     score: 'Correct (score)', rtCorrect: 'Mean RT (correct)', rtAll: 'Mean RT (all)',
   },
   zh: {
-    continue: '继续', spaceKey: '空格', orSpace: p => `（或按 ${K(p.k)} 键）`,
+    continue: '继续', spaceKey: '空格', orSpace: p => `（或按 ${K(p.k)} 键）`, orSpace_t: '',
+    restOver_t: '休息结束。准备好后，请点击下方按钮。',
+    ipadTip: ' iPad：请关闭低电量模式，将自动锁定设为“永不”，建议开启“引导式访问”或从主屏幕图标打开以全屏显示。',
+    rwarn_t: '屏幕刷新率低于 60 Hz —— 在 iPad 上请关闭低电量模式后重新加载页面。',
+    share: '📤 共享 / 存储到“文件”',
     restTitle: '休息一下', restDone: p => `您已完成 <b>${p.d}/${p.t}</b> 部分，做得很好！`,
     restRelax: '请放松，眨眨眼，望向远处，深呼吸。', seconds: '秒',
     restOver: '休息结束。准备好后，请点击按钮或按空格键。', ready: '我准备好了 – 继续',
@@ -216,7 +277,8 @@ const COMMON_TXT = {
 };
 function t(key, p = {}) {
   const T = (typeof TXT !== 'undefined' ? TXT : {});
-  let v = T[LANG]?.[key] ?? COMMON_TXT[LANG]?.[key] ?? T.vi?.[key] ?? COMMON_TXT.vi[key];
+  const look = k => T[LANG]?.[k] ?? COMMON_TXT[LANG]?.[k] ?? T.vi?.[k] ?? COMMON_TXT.vi[k];
+  let v = (IS_TOUCH ? look(key + '_t') : undefined) ?? look(key);
   if (v == null) return key;
   return typeof v === 'function' ? v(p) : v;
 }
@@ -295,7 +357,7 @@ async function message({ title = '', html = '', button }) {
   const m = $('#msg');
   m.innerHTML = `<div class="card">${title ? `<h2>${title}</h2>` : ''}<div>${html}</div>
     <div class="row end" style="margin-top:28px"><button class="btn" id="msgBtn">${button || t('continue')} ➜</button></div>
-    <p class="sub" style="text-align:right;margin:10px 0 0">${t('orSpace', { k: t('spaceKey') })}</p></div>`;
+    ${t('orSpace', { k: t('spaceKey') }) ? `<p class="sub" style="text-align:right;margin:10px 0 0">${t('orSpace', { k: t('spaceKey') })}</p>` : ''}</div>`;
   showScreen('msg'); $('#msgBtn').focus();
   await waitKeyOrClick($('#msgBtn'));
 }
@@ -353,14 +415,14 @@ function buildIntro(specFn) {
       <div class="researcher" id="rinfo">${t('checking')}</div></div>`;
     Object.entries(keep).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
     $('#langSel').onchange = e => { setLang(e.target.value); render(); };
-    $('#fsBtn').onclick = () => { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (() => { })).call(d); };
+    $('#fsBtn').onclick = goFullscreen;
     showRinfo();
     bind();
   };
   const showRinfo = () => {
     if (hz == null) return;
     $('#rinfo').innerHTML = t('rinfo', { hz, fm: r1(S.frameMs) }) +
-      (TEST_META.frameCritical && Math.abs(hz - 60) > 3 ? `<b style="color:var(--bad)">${t('rwarn')}</b>` : '') + t('rdl');
+      (TEST_META.frameCritical && hz < 57 ? `<b style="color:var(--bad)">${t('rwarn')}</b>` : TEST_META.frameCritical && Math.abs(hz - 60) > 3 ? `<b style="color:var(--bad)">${COMMON_TXT[LANG].rwarn}</b>` : '') + t('rdl') + (IS_TOUCH ? t('ipadTip') : '');
   };
   let resolveFn;
   const bind = () => {
@@ -368,7 +430,7 @@ function buildIntro(specFn) {
       const v = $('#pid').value.trim();
       if (!v) { $('#pid').focus(); $('#pid').style.borderColor = 'var(--bad)'; return; }
       S.pid = v; S.startedISO = new Date().toISOString(); S.tSession = now(); S.running = true;
-      const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => { });
+      unlockAudio(); goFullscreen();
       resolveFn();
     };
     $('#startBtn').onclick = go;
@@ -397,8 +459,12 @@ function timeStats() {
 }
 
 /* ---------- export ---------- */
-function download(name, text, type) {
-  const b = new Blob([text], { type }); const a = document.createElement('a');
+async function download(name, text, type) {
+  const b = new Blob([text], { type });
+  if (IS_TOUCH && navigator.canShare) { // iPad: share sheet → Save to Files / AirDrop / Mail
+    try { const f = new File([b], name, { type }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
   a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -476,7 +542,7 @@ const TXT = {
     sThr: 'Ngưỡng thời gian hiển thị (75%)', sBoth: 'Số lượt đúng cả 2 câu (điểm)', sQ1: 'Câu 1 (giữa) đúng', sQ2: 'Câu 2 (vị trí) đúng', meanRT: 'RT TB',
     sMin: 'Thời gian hiển thị ngắn nhất đạt được', sRev: 'Số lần đảo chiều bậc thang',
     cDur: 'Thời gian hiển thị (ms)', cFr: 'Khung (60Hz)', cAct: 'Đo thực tế (ms)', cCen: 'Hình giữa', cPer: 'Hình ngoại vi', cPos: 'Vị trí',
-    cQ1c: 'C1 đáp án', cQ1r: 'C1 trả lời', cQ1: 'C1', cQ1rt: 'C1 RT (ms)', cQ2r: 'C2 trả lời', cQ2: 'C2', cQ2rt: 'C2 RT (ms)', cTr: 'Lượt', cRev: 'Đảo chiều',
+    cQ1c: 'C1 đáp án', cQ1r: 'C1 trả lời', cQ1: 'C1', cQ1rt: 'C1 RT (ms)', cQ2r: 'C2 trả lời', cQ2: 'C2', cQ2rt: 'C2 RT (ms)', cTr: 'Đúng cả 2 câu', cRev: 'Đảo chiều',
     cL: 'C1 hình trái', cR: 'C1 hình phải',
   },
   en: {
@@ -500,7 +566,7 @@ const TXT = {
     sThr: 'Display-time threshold (75%)', sBoth: 'Trials with both answers correct (score)', sQ1: 'Q1 (centre) correct', sQ2: 'Q2 (position) correct', meanRT: 'mean RT',
     sMin: 'Shortest display time reached', sRev: 'Staircase reversals',
     cDur: 'Display time (ms)', cFr: 'Frames (60Hz)', cAct: 'Measured (ms)', cCen: 'Centre', cPer: 'Peripheral', cPos: 'Position',
-    cQ1c: 'Q1 answer', cQ1r: 'Q1 response', cQ1: 'Q1', cQ1rt: 'Q1 RT (ms)', cQ2r: 'Q2 response', cQ2: 'Q2', cQ2rt: 'Q2 RT (ms)', cTr: 'Trial', cRev: 'Reversal',
+    cQ1c: 'Q1 answer', cQ1r: 'Q1 response', cQ1: 'Q1', cQ1rt: 'Q1 RT (ms)', cQ2r: 'Q2 response', cQ2: 'Q2', cQ2rt: 'Q2 RT (ms)', cTr: 'Both correct', cRev: 'Reversal',
     cL: 'Q1 left picture', cR: 'Q1 right picture',
   },
   zh: {
@@ -524,10 +590,22 @@ const TXT = {
     sThr: '呈现时间阈值（75%）', sBoth: '两题均正确的次数（得分）', sQ1: '问题 1（中央）正确', sQ2: '问题 2（位置）正确', meanRT: '平均反应时',
     sMin: '达到的最短呈现时间', sRev: '阶梯反转次数',
     cDur: '呈现时间（毫秒）', cFr: '帧数（60Hz）', cAct: '实测（毫秒）', cCen: '中央目标', cPer: '周边目标', cPos: '位置',
-    cQ1c: '问1 答案', cQ1r: '问1 回答', cQ1: '问1', cQ1rt: '问1 反应时（毫秒）', cQ2r: '问2 回答', cQ2: '问2', cQ2rt: '问2 反应时（毫秒）', cTr: '本次', cRev: '反转',
+    cQ1c: '问1 答案', cQ1r: '问1 回答', cQ1: '问1', cQ1rt: '问1 反应时（毫秒）', cQ2r: '问2 回答', cQ2: '问2', cQ2rt: '问2 反应时（毫秒）', cTr: '两题均对', cRev: '反转',
     cL: '问1 左图', cR: '问1 右图',
   },
 };
+// touch-screen wording
+(() => {
+  const sw = {
+    vi: [[`Xe tải → phím ${K(1)}, xe hơi → phím ${K(2)}.`, 'Chạm vào hình xe tải hoặc xe hơi.'], [`Hình bên trái → phím ${K(1)}, hình bên phải → phím ${K(2)}.`, 'Chạm vào hình đúng.'], [`Nhấn số ${K(1)}–${K(8)} (hoặc bấm vào ô số).`, 'Chạm vào ô số tương ứng (1–8).']],
+    en: [[`Truck → key ${K(1)}, car → key ${K(2)}.`, 'Tap the truck or the car.'], [`Left picture → key ${K(1)}, right picture → key ${K(2)}.`, 'Tap the correct picture.'], [`Press ${K(1)}–${K(8)} (or click the numbered box).`, 'Tap the matching numbered box (1–8).']],
+    zh: [[`卡车 → 按 ${K(1)}，汽车 → 按 ${K(2)}。`, '请点击卡车或汽车。'], [`左边的图 → 按 ${K(1)}，右边的图 → 按 ${K(2)}。`, '请点击正确的图片。'], [`按 ${K(1)}–${K(8)}（或点击数字方框）。`, '请点击对应的数字方框（1–8）。']],
+  };
+  Object.keys(sw).forEach(l => { TXT[l].body_t = p => sw[l].reduce((h, [a, b]) => h.split(a).join(b), TXT[l].body(p)); });
+  Object.assign(TXT.vi, { q1hint_t: 'Chạm vào hình', q2hint_t: 'Chạm vào ô số' });
+  Object.assign(TXT.en, { q1hint_t: 'Tap the picture', q2hint_t: 'Tap a numbered box' });
+  Object.assign(TXT.zh, { q1hint_t: '请点击图片', q2hint_t: '请点击数字方框' });
+})();
 const testName = () => t(is2D ? 'name2d' : 'nameHz');
 const nm = k => is2D ? t(k) : `${HANZI[k]} (${k})`;
 const img = (k, vmin, extra = '') => `<img src="${ASSETS[k]}" style="width:${vmin}vmin;height:${vmin}vmin;object-fit:contain;display:block;${extra}" alt="">`;
@@ -566,7 +644,7 @@ async function runTrial(tr, practice) {
   let on = await nextFrame();
   const rA = await waitResponse({ keys: { '1': 1, '2': 2 }, els: [...document.querySelectorAll('.choice')].map(el => ({ el, value: +el.dataset.v })), onset: on });
   const q1Acc = q1opts[rA.resp - 1] === tr.center ? 1 : 0;
-  stage(posPad(t('q2')) + `<div class="hint" style="bottom:10px">${t('q2hint')}</div>`);
+  stage(posPad(t('q2')) + `<div class="hint" style="top:auto;bottom:10px">${t('q2hint')}</div>`);
   on = await nextFrame();
   const keys = {}; for (let p = 1; p <= 8; p++) keys[String(p)] = p;
   const rB = await waitResponse({ keys, els: [...document.querySelectorAll('.posbtn')].map(el => ({ el, value: +el.dataset.p })), onset: on });

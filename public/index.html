@@ -2,7 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CITIX Edu">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Bộ bài test nhận thức · Cognitive Test Suite</title>
 <meta name="description" content="Cognitive test suite (Flanker, Trail Making, Digit Span, UFOV, Mental Rotation) that runs in the browser. Vietnamese, English, Simplified Chinese.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,12 +33,12 @@ h1{font-size:46px;line-height:1.2;margin:40px 0 10px}
 .notice{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--ok-bg);border:2px solid #BFD6EE;border-radius:18px;padding:22px 26px;margin:0 0 16px}
 .notice p{margin:0}
 .btn{font:inherit;font-size:22px;font-weight:800;display:inline-flex;align-items:center;gap:10px;min-height:64px;padding:10px 26px;border-radius:14px;border:3px solid var(--pri);background:var(--pri);color:#fff;text-decoration:none;white-space:nowrap}
-.btn:hover{background:var(--pri-dark);border-color:var(--pri-dark)}
+@media (hover:hover){.btn:hover{background:var(--pri-dark);border-color:var(--pri-dark)}}
 .warning{display:flex;gap:14px;align-items:flex-start;background:var(--bad-bg);color:var(--bad);border:2px solid #F3C2BE;border-radius:18px;padding:18px 24px;margin:0 0 36px;font-weight:600}
 .warning svg{flex:none;margin-top:3px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin:0 0 40px}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);min-height:230px;transition:border-color .15s,box-shadow .15s,transform .15s}
-.card:hover{border-color:var(--pri);box-shadow:0 8px 24px rgba(11,92,173,.12);transform:translateY(-2px)}
+@media (hover:hover){.card:hover{border-color:var(--pri);box-shadow:0 8px 24px rgba(11,92,173,.12);transform:translateY(-2px)}}
 .card .top{display:flex;align-items:center;gap:14px}
 .num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
 .card h2{font-size:26px;line-height:1.25;margin:0}
@@ -38,6 +46,12 @@ h1{font-size:46px;line-height:1.2;margin:40px 0 10px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .chip{font-size:17px;font-weight:700;padding:4px 12px;border-radius:999px;background:#F3EEE3;color:#3F3A30}
 .go{font-weight:800;color:var(--pri);font-size:21px}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.card,.btn{touch-action:manipulation;-webkit-touch-callout:none}
+.card:active{border-color:var(--pri);background:#F4F8FD}
+.ipad{display:none;margin:-20px 0 28px;font-size:19px;color:var(--muted)}
+.touch .ipad{display:block}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:18px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:720px){body{font-size:20px}h1{font-size:34px;margin-top:28px}.notice{grid-template-columns:1fr}.brand span{display:none}.grid{grid-template-columns:1fr}}
@@ -69,6 +83,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span data-t="warning"></span>
   </section>
 
+  <p class="ipad" data-t="ipad"></p>
   <section class="grid" id="grid"></section>
 </main>
 
@@ -86,6 +101,7 @@ const TESTS = [
 ];
 const T = {
   vi: {
+ipad: '📱 Trên iPad: bấm Chia sẻ → <b>Thêm vào MH chính</b> để mở bộ test toàn màn hình như một ứng dụng. Nên dùng iPad nằm ngang, tắt Chế độ nguồn điện thấp.',
     lang: '🌐 Ngôn ngữ', title: 'Bộ bài test nhận thức',
     lead: 'Bảy bài test chạy ngay trên trình duyệt máy tính. Chọn một bài để bắt đầu – mỗi bài có phần hướng dẫn, làm thử, thời gian nghỉ và màn hình kết quả có thể tải về (CSV/JSON).',
     notice: 'Bộ bài test này được tôi xây dựng riêng cho nghiên cứu của vợ tôi. Nếu bạn cần một loại bài test khác, hãy gửi email cho tôi – <b>miễn phí</b> nếu bạn làm việc trong lĩnh vực giáo dục.',
@@ -97,6 +113,7 @@ const T = {
     desc: ['Tập trung và bỏ qua yếu tố gây nhiễu.', 'Tốc độ tìm kiếm bằng mắt và khả năng chuyển đổi linh hoạt.', 'Trí nhớ ngắn hạn: nhớ và nhập lại dãy số.', 'Phân chia chú ý giữa trung tâm và xung quanh tầm nhìn, dùng hình xe.', 'Phân chia chú ý giữa trung tâm và xung quanh tầm nhìn, dùng chữ Hán.', 'Hình dung và xoay khối lập phương trong đầu.', 'Hình dung và xoay chữ Hán hiếm gặp trong đầu.'],
   },
   en: {
+ipad: '📱 On iPad: tap Share → <b>Add to Home Screen</b> to open the suite full screen like an app. Landscape orientation recommended; turn off Low Power Mode.',
     lang: '🌐 Language', title: 'Cognitive Test Suite',
     lead: 'Seven tests that run directly in a desktop browser. Choose one to begin – each test has instructions, practice, breaks and a results screen you can download (CSV/JSON).',
     notice: 'I built this test suite specifically for my wife\'s research. If you need a different kind of test, send me an email – it\'s <b>free</b> if you work in education.',
@@ -108,6 +125,7 @@ const T = {
     desc: ['Focused attention and ignoring distractions.', 'Visual search speed and mental flexibility.', 'Short-term memory: remember and re-enter digit sequences.', 'Dividing attention between the centre and edges of vision, with vehicle pictures.', 'Dividing attention between the centre and edges of vision, with Chinese characters.', 'Picturing and rotating cube figures in your mind.', 'Picturing and rotating rare Chinese characters in your mind.'],
   },
   zh: {
+ipad: '📱 在 iPad 上：点击“共享”→<b>添加到主屏幕</b>，即可像应用一样全屏打开。建议横向使用，并关闭低电量模式。',
     lang: '🌐 语言', title: '认知测试套件',
     lead: '七项可直接在电脑浏览器中运行的测试。选择一项开始——每项测试都包含说明、练习、休息以及可下载（CSV/JSON）的结果页面。',
     notice: '这套测试是我专门为妻子的研究而制作的。如果您需要其他类型的测试，请给我发邮件——如果您从事教育工作，<b>完全免费</b>。',
@@ -119,6 +137,7 @@ const T = {
     desc: ['注意力集中及排除干扰的能力。', '视觉搜索速度和认知灵活性。', '短时记忆：记住并按顺序输入数字串。', '用车辆图形测量在视野中央与周边之间分配注意力的能力。', '用汉字测量在视野中央与周边之间分配注意力的能力。', '在脑海中想象并旋转立体方块。', '在脑海中想象并旋转生僻汉字。'],
   },
 };
+(function () { const iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1; if (/iPad|iPhone|Android/.test(navigator.userAgent) || iPadOS || matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('touch'); })();
 function getLang() {
   const q = new URLSearchParams(location.search).get('lang');
   if (q && T[q]) return q;

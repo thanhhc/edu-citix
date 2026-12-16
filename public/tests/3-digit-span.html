@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CITIX Edu">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="robots" content="noindex">
 <title>DST</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -14,7 +22,7 @@
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,"Noto Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif;
   font-size:26px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.screen{display:none;min-height:100vh;width:100%}
+.screen{display:none;min-height:100vh;min-height:100dvh;width:100%}
 .screen.active{display:flex}
 .center-col{flex-direction:column;align-items:center;justify-content:center;padding:32px 24px}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:40px 48px;max-width:1100px;width:100%;
@@ -28,10 +36,10 @@ ol.steps li,ul.steps li{margin:0 0 12px}
 b,strong{font-weight:700}
 .btn{font:inherit;font-size:30px;font-weight:700;min-height:76px;padding:12px 40px;border-radius:14px;border:3px solid var(--pri);
   background:var(--pri);color:var(--pri-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px}
-.btn:hover{background:var(--pri-dark);border-color:var(--pri-dark)}
+@media (hover:hover){.btn:hover{background:var(--pri-dark);border-color:var(--pri-dark)}}
 .btn:focus-visible{outline:4px solid #F2B600;outline-offset:3px}
 .btn.secondary{background:#fff;color:var(--pri)}
-.btn.secondary:hover{background:#EEF4FB}
+@media (hover:hover){.btn.secondary:hover{background:#EEF4FB}}
 .btn.small{font-size:22px;min-height:56px;padding:8px 24px}
 .btn[disabled]{opacity:.35;cursor:not-allowed}
 .row{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
@@ -59,7 +67,7 @@ b,strong{font-weight:700}
 .feedback.bad{color:var(--bad);background:var(--bad-bg)}
 .choice-row{display:flex;gap:6vw;align-items:flex-end;justify-content:center}
 .choice{background:#fff;border:4px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
-.choice:hover{border-color:var(--pri)}
+@media (hover:hover){.choice:hover{border-color:var(--pri)}}
 .choice .lab{font-size:30px;font-weight:800}
 .choice.picked{border-color:var(--pri);background:#EEF4FB}
 /* rest */
@@ -87,12 +95,32 @@ table.res tr.bad td{background:#FFF5F4}
 #topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:none;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;
   background:rgba(251,248,242,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
 .backlink{font-size:22px;font-weight:700;color:var(--pri);text-decoration:none;padding:8px 4px}
-.backlink:hover{text-decoration:underline}
+@media (hover:hover){.backlink:hover{text-decoration:underline}}
 .langpick{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--muted)}
 .langpick select{font:inherit;font-size:22px;font-weight:700;color:var(--ink);padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
 .langpick select:focus{outline:4px solid #F2B600}
 #intro{padding-top:96px}
 select{font:inherit}
+
+/* ===== Touch / iPad ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.btn,.choice,.posbtn,.node,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#stage{touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+.btn:active{transform:scale(.98)}
+.choice:active{border-color:var(--pri);background:#EEF4FB}
+.posbtn:active{background:#E4EEF8 !important}
+.tablewrap{-webkit-overflow-scrolling:touch}
+/* big on-screen answer buttons (Flanker on touch screens) */
+.touchbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:24px;padding:0 max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
+.tbtn{flex:0 0 min(34vw,360px);height:min(20vh,170px);border-radius:24px;border:4px solid #1B1B1B;background:#fff;color:#1B1B1B;
+  font:inherit;font-size:clamp(30px,4.2vw,44px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.1;touch-action:manipulation}
+.tbtn .arr{font-size:clamp(48px,7vw,80px);line-height:1}
+.tbtn:active,.tbtn.hit{background:#DCE9F7;border-color:var(--pri)}
+.hint,.topinfo{pointer-events:none}
+body.touch .hint{bottom:auto;top:18px}
+body.touch #stage .hint.keep{top:auto;bottom:22px}
 </style></head>
 <body>
 <div id="topbar"></div>
@@ -136,12 +164,37 @@ function setLang(l) {
   const u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u);
 }
 document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+/* ---------- input type: touch screen (iPad) vs keyboard & mouse. Override with ?input=touch|keys ---------- */
+const IS_TOUCH = (() => {
+  const q = new URLSearchParams(location.search).get('input');
+  if (q === 'touch') return true; if (q === 'keys') return false;
+  const ua = navigator.userAgent || '';
+  const iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1; // iPadOS reports as a Mac
+  return /iPad|iPhone|Android/.test(ua) || iPadOS || (matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0);
+})();
+if (IS_TOUCH) document.documentElement.classList.add('touch');
+document.addEventListener('DOMContentLoaded', () => { if (IS_TOUCH) document.body.classList.add('touch'); });
+// block pinch-zoom / double-tap zoom / page bounce during the tests (iOS Safari ignores user-scalable=no)
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || document.getElementById('stage')?.classList.contains('active')) e.preventDefault(); }, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+document.addEventListener('contextmenu', e => { if (document.getElementById('stage')?.classList.contains('active')) e.preventDefault(); });
+function goFullscreen() {
+  const d = document.documentElement;
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  try { const r = (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d); if (r && r.catch) r.catch(() => { }); } catch (e) { }
+}
+function unlockAudio() { try { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === 'suspended') _ac.resume(); const b = _ac.createBuffer(1, 1, 22050), src = _ac.createBufferSource(); src.buffer = b; src.connect(_ac.destination); src.start(0); } catch (e) { } }
 const fmtMs = x => (x == null || isNaN(x)) ? '—' : Math.round(x).toLocaleString(LOCALE[LANG]);
 const K = k => `<span class="key">${k}</span>`;
 
 const COMMON_TXT = {
   vi: {
-    continue: 'Tiếp tục', spaceKey: 'Cách', orSpace: p => `(hoặc nhấn phím ${K(p.k)})`,
+    continue: 'Tiếp tục', spaceKey: 'Cách', orSpace: p => `(hoặc nhấn phím ${K(p.k)})`, orSpace_t: '',
+    restOver_t: 'Hết giờ nghỉ. Khi sẵn sàng, hãy chạm vào nút bên dưới.',
+    ipadTip: ' iPad: tắt Chế độ nguồn điện thấp, đặt Tự động khóa = Không bao giờ, nên bật Truy cập được hướng dẫn (Guided Access) hoặc mở từ biểu tượng trên Màn hình chính để toàn màn hình.',
+    rwarn_t: 'Màn hình đang chạy dưới 60 Hz – trên iPad hãy tắt Chế độ nguồn điện thấp rồi tải lại trang.',
+    share: '📤 Chia sẻ / Lưu vào Tệp',
     restTitle: 'Nghỉ giải lao', restDone: p => `Bạn đã hoàn thành <b>${p.d}/${p.t}</b> phần. Làm tốt lắm!`,
     restRelax: 'Hãy thả lỏng, chớp mắt, nhìn ra xa và hít thở sâu.', seconds: 'giây',
     restOver: 'Hết giờ nghỉ. Khi sẵn sàng, hãy bấm nút hoặc nhấn phím Cách.', ready: 'Tôi đã sẵn sàng – Tiếp tục',
@@ -165,7 +218,11 @@ const COMMON_TXT = {
     score: 'Số câu đúng (điểm)', rtCorrect: 'RT trung bình (câu đúng)', rtAll: 'RT trung bình (mọi câu)',
   },
   en: {
-    continue: 'Continue', spaceKey: 'Space', orSpace: p => `(or press ${K(p.k)})`,
+    continue: 'Continue', spaceKey: 'Space', orSpace: p => `(or press ${K(p.k)})`, orSpace_t: '',
+    restOver_t: 'The break is over. When you are ready, tap the button below.',
+    ipadTip: ' iPad: turn off Low Power Mode, set Auto-Lock to Never, and preferably use Guided Access or open the suite from its Home Screen icon for full screen.',
+    rwarn_t: 'The screen is running below 60 Hz – on iPad, turn off Low Power Mode and reload the page.',
+    share: '📤 Share / Save to Files',
     restTitle: 'Take a break', restDone: p => `You have completed <b>${p.d}/${p.t}</b> parts. Well done!`,
     restRelax: 'Relax, blink, look into the distance and take a deep breath.', seconds: 'seconds',
     restOver: 'The break is over. When you are ready, click the button or press Space.', ready: "I'm ready – Continue",
@@ -189,7 +246,11 @@ const COMMON_TXT = {
     score: 'Correct (score)', rtCorrect: 'Mean RT (correct)', rtAll: 'Mean RT (all)',
   },
   zh: {
-    continue: '继续', spaceKey: '空格', orSpace: p => `（或按 ${K(p.k)} 键）`,
+    continue: '继续', spaceKey: '空格', orSpace: p => `（或按 ${K(p.k)} 键）`, orSpace_t: '',
+    restOver_t: '休息结束。准备好后，请点击下方按钮。',
+    ipadTip: ' iPad：请关闭低电量模式，将自动锁定设为“永不”，建议开启“引导式访问”或从主屏幕图标打开以全屏显示。',
+    rwarn_t: '屏幕刷新率低于 60 Hz —— 在 iPad 上请关闭低电量模式后重新加载页面。',
+    share: '📤 共享 / 存储到“文件”',
     restTitle: '休息一下', restDone: p => `您已完成 <b>${p.d}/${p.t}</b> 部分，做得很好！`,
     restRelax: '请放松，眨眨眼，望向远处，深呼吸。', seconds: '秒',
     restOver: '休息结束。准备好后，请点击按钮或按空格键。', ready: '我准备好了 – 继续',
@@ -215,7 +276,8 @@ const COMMON_TXT = {
 };
 function t(key, p = {}) {
   const T = (typeof TXT !== 'undefined' ? TXT : {});
-  let v = T[LANG]?.[key] ?? COMMON_TXT[LANG]?.[key] ?? T.vi?.[key] ?? COMMON_TXT.vi[key];
+  const look = k => T[LANG]?.[k] ?? COMMON_TXT[LANG]?.[k] ?? T.vi?.[k] ?? COMMON_TXT.vi[k];
+  let v = (IS_TOUCH ? look(key + '_t') : undefined) ?? look(key);
   if (v == null) return key;
   return typeof v === 'function' ? v(p) : v;
 }
@@ -294,7 +356,7 @@ async function message({ title = '', html = '', button }) {
   const m = $('#msg');
   m.innerHTML = `<div class="card">${title ? `<h2>${title}</h2>` : ''}<div>${html}</div>
     <div class="row end" style="margin-top:28px"><button class="btn" id="msgBtn">${button || t('continue')} ➜</button></div>
-    <p class="sub" style="text-align:right;margin:10px 0 0">${t('orSpace', { k: t('spaceKey') })}</p></div>`;
+    ${t('orSpace', { k: t('spaceKey') }) ? `<p class="sub" style="text-align:right;margin:10px 0 0">${t('orSpace', { k: t('spaceKey') })}</p>` : ''}</div>`;
   showScreen('msg'); $('#msgBtn').focus();
   await waitKeyOrClick($('#msgBtn'));
 }
@@ -352,14 +414,14 @@ function buildIntro(specFn) {
       <div class="researcher" id="rinfo">${t('checking')}</div></div>`;
     Object.entries(keep).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
     $('#langSel').onchange = e => { setLang(e.target.value); render(); };
-    $('#fsBtn').onclick = () => { const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen || (() => { })).call(d); };
+    $('#fsBtn').onclick = goFullscreen;
     showRinfo();
     bind();
   };
   const showRinfo = () => {
     if (hz == null) return;
     $('#rinfo').innerHTML = t('rinfo', { hz, fm: r1(S.frameMs) }) +
-      (TEST_META.frameCritical && Math.abs(hz - 60) > 3 ? `<b style="color:var(--bad)">${t('rwarn')}</b>` : '') + t('rdl');
+      (TEST_META.frameCritical && hz < 57 ? `<b style="color:var(--bad)">${t('rwarn')}</b>` : TEST_META.frameCritical && Math.abs(hz - 60) > 3 ? `<b style="color:var(--bad)">${COMMON_TXT[LANG].rwarn}</b>` : '') + t('rdl') + (IS_TOUCH ? t('ipadTip') : '');
   };
   let resolveFn;
   const bind = () => {
@@ -367,7 +429,7 @@ function buildIntro(specFn) {
       const v = $('#pid').value.trim();
       if (!v) { $('#pid').focus(); $('#pid').style.borderColor = 'var(--bad)'; return; }
       S.pid = v; S.startedISO = new Date().toISOString(); S.tSession = now(); S.running = true;
-      const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => { });
+      unlockAudio(); goFullscreen();
       resolveFn();
     };
     $('#startBtn').onclick = go;
@@ -396,8 +458,12 @@ function timeStats() {
 }
 
 /* ---------- export ---------- */
-function download(name, text, type) {
-  const b = new Blob([text], { type }); const a = document.createElement('a');
+async function download(name, text, type) {
+  const b = new Blob([text], { type });
+  if (IS_TOUCH && navigator.canShare) { // iPad: share sheet → Save to Files / AirDrop / Mail
+    try { const f = new File([b], name, { type }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
   a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -452,7 +518,7 @@ const TXT = {
       <li>Bài bắt đầu với <b>3 chữ số</b>. Mỗi mức có 2 lượt. Nếu nhớ đúng ít nhất 1 lượt, dãy số sẽ dài thêm 1 số (tối đa 8 số). Nếu sai cả 2 lượt, bài test kết thúc.</li></ol>
       <p>Ví dụ: màn hình hiện <b>5</b> … <b>2</b> … <b>9</b> → bạn nhập <b>5 2 9</b>.</p>
       <p>Đầu tiên bạn sẽ <b>làm thử 1 lượt</b> (có báo đúng/sai).</p>`,
-    enter: 'Hãy nhập lại dãy số theo <u>đúng thứ tự</u>', del: '⌫ Xóa', done: '✓ Xong',
+    kbHint_t: '', enter: 'Hãy nhập lại dãy số theo <u>đúng thứ tự</u>', del: '⌫ Xóa', done: '✓ Xong',
     kbHint: `Có thể dùng bàn phím số, phím ${K('⌫')} để xóa, ${K('Enter')} để xác nhận.`, empty: '(chưa nhập)',
     prIntro: '<p>Hãy nhìn vào giữa màn hình và ghi nhớ các số.</p>', prOk: '✓ Đúng rồi!', prBad: p => `✗ Chưa đúng. Dãy số là: ${p.s}`,
     prEnd: p => `<p>Bây giờ bắt đầu <b>bài chính</b>. Sẽ không còn báo đúng/sai.</p><p>Giữa các mức có <b>${p.r} giây nghỉ</b>.</p>`,
@@ -468,7 +534,7 @@ const TXT = {
       <li>The test starts with <b>3 digits</b>. Each length has 2 trials. If you get at least 1 right, the sequence becomes 1 digit longer (up to 8). If both are wrong, the test ends.</li></ol>
       <p>Example: the screen shows <b>5</b> … <b>2</b> … <b>9</b> → you type <b>5 2 9</b>.</p>
       <p>First you will do <b>1 practice trial</b> (with feedback).</p>`,
-    enter: 'Type the digits back <u>in the same order</u>', del: '⌫ Delete', done: '✓ Done',
+    kbHint_t: '', enter: 'Type the digits back <u>in the same order</u>', del: '⌫ Delete', done: '✓ Done',
     kbHint: `You can use the number keys, ${K('⌫')} to delete and ${K('Enter')} to confirm.`, empty: '(nothing entered)',
     prIntro: '<p>Look at the centre of the screen and remember the digits.</p>', prOk: '✓ Correct!', prBad: p => `✗ Not correct. The sequence was: ${p.s}`,
     prEnd: p => `<p>Now the <b>main test</b> begins. There will be no more feedback.</p><p>There is a <b>${p.r}-second break</b> between levels.</p>`,
@@ -484,7 +550,7 @@ const TXT = {
       <li>测试从 <b>3 位数</b>开始，每个长度有 2 次。只要答对至少 1 次，数字串就增加 1 位（最多 8 位）；如果 2 次都答错，测试结束。</li></ol>
       <p>例如：屏幕显示 <b>5</b> … <b>2</b> … <b>9</b> → 您输入 <b>5 2 9</b>。</p>
       <p>首先进行 <b>1 次练习</b>（会提示对错）。</p>`,
-    enter: '请按<u>原顺序</u>输入数字', del: '⌫ 删除', done: '✓ 完成',
+    kbHint_t: '', enter: '请按<u>原顺序</u>输入数字', del: '⌫ 删除', done: '✓ 完成',
     kbHint: `也可以使用数字键，按 ${K('⌫')} 删除，按 ${K('Enter')} 确认。`, empty: '（尚未输入）',
     prIntro: '<p>请注视屏幕中央并记住数字。</p>', prOk: '✓ 正确！', prBad: p => `✗ 不正确。数字串是：${p.s}`,
     prEnd: p => `<p>现在开始<b>正式测试</b>，不再提示对错。</p><p>每级之间有 <b>${p.r} 秒休息</b>。</p>`,
@@ -508,10 +574,10 @@ function answer() {
     stage(`<div style="text-align:center">
       <div style="font-size:34px;font-weight:700;margin-bottom:14px">${t('enter')}</div>
       <div id="ans" style="min-height:110px;display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:22px"></div>
-      <div style="display:grid;grid-template-columns:repeat(3,130px);gap:14px;justify-content:center">
-        ${keys.map(k => `<button class="btn ${k === 'del' ? 'secondary' : ''}" data-k="${k}" style="min-height:96px;font-size:${k.length > 1 ? 26 : 46}px;padding:0">${k === 'del' ? t('del') : k === 'ok' ? t('done') : k}</button>`).join('')}
+      <div style="display:grid;grid-template-columns:repeat(3,min(150px,26vw));gap:16px;justify-content:center">
+        ${keys.map(k => `<button class="btn ${k === 'del' ? 'secondary' : ''}" data-k="${k}" style="min-height:100px;font-size:${k.length > 1 ? 26 : 46}px;padding:0">${k === 'del' ? t('del') : k === 'ok' ? t('done') : k}</button>`).join('')}
       </div>
-      <p class="sub" style="margin-top:16px">${t('kbHint')}</p></div>`);
+      ${t('kbHint') ? `<p class="sub" style="margin-top:16px">${t('kbHint')}</p>` : ''}</div>`);
     let v = '', firstKey = null; const onset = await nextFrame();
     const draw = () => { $('#ans').innerHTML = v ? v.split('').map(d => `<span style="display:inline-flex;width:80px;height:100px;align-items:center;justify-content:center;border:3px solid var(--ink);border-radius:12px;font-size:60px;font-weight:800;background:#fff">${d}</span>`).join('') : `<span class="sub">${t('empty')}</span>`; };
     draw();

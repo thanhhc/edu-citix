@@ -88,6 +88,18 @@ const TXT = {
     cL: '问1 左图', cR: '问1 右图',
   },
 };
+// touch-screen wording
+(() => {
+  const sw = {
+    vi: [[`Xe tải → phím ${K(1)}, xe hơi → phím ${K(2)}.`, 'Chạm vào hình xe tải hoặc xe hơi.'], [`Hình bên trái → phím ${K(1)}, hình bên phải → phím ${K(2)}.`, 'Chạm vào hình đúng.'], [`Nhấn số ${K(1)}–${K(8)} (hoặc bấm vào ô số).`, 'Chạm vào ô số tương ứng (1–8).']],
+    en: [[`Truck → key ${K(1)}, car → key ${K(2)}.`, 'Tap the truck or the car.'], [`Left picture → key ${K(1)}, right picture → key ${K(2)}.`, 'Tap the correct picture.'], [`Press ${K(1)}–${K(8)} (or click the numbered box).`, 'Tap the matching numbered box (1–8).']],
+    zh: [[`卡车 → 按 ${K(1)}，汽车 → 按 ${K(2)}。`, '请点击卡车或汽车。'], [`左边的图 → 按 ${K(1)}，右边的图 → 按 ${K(2)}。`, '请点击正确的图片。'], [`按 ${K(1)}–${K(8)}（或点击数字方框）。`, '请点击对应的数字方框（1–8）。']],
+  };
+  Object.keys(sw).forEach(l => { TXT[l].body_t = p => sw[l].reduce((h, [a, b]) => h.split(a).join(b), TXT[l].body(p)); });
+  Object.assign(TXT.vi, { q1hint_t: 'Chạm vào hình', q2hint_t: 'Chạm vào ô số' });
+  Object.assign(TXT.en, { q1hint_t: 'Tap the picture', q2hint_t: 'Tap a numbered box' });
+  Object.assign(TXT.zh, { q1hint_t: '请点击图片', q2hint_t: '请点击数字方框' });
+})();
 const testName = () => t(is2D ? 'name2d' : 'nameHz');
 const nm = k => is2D ? t(k) : `${HANZI[k]} (${k})`;
 const img = (k, vmin, extra = '') => `<img src="${ASSETS[k]}" style="width:${vmin}vmin;height:${vmin}vmin;object-fit:contain;display:block;${extra}" alt="">`;
@@ -126,7 +138,7 @@ async function runTrial(tr, practice) {
   let on = await nextFrame();
   const rA = await waitResponse({ keys: { '1': 1, '2': 2 }, els: [...document.querySelectorAll('.choice')].map(el => ({ el, value: +el.dataset.v })), onset: on });
   const q1Acc = q1opts[rA.resp - 1] === tr.center ? 1 : 0;
-  stage(posPad(t('q2')) + `<div class="hint" style="bottom:10px">${t('q2hint')}</div>`);
+  stage(posPad(t('q2')) + `<div class="hint" style="top:auto;bottom:10px">${t('q2hint')}</div>`);
   on = await nextFrame();
   const keys = {}; for (let p = 1; p <= 8; p++) keys[String(p)] = p;
   const rB = await waitResponse({ keys, els: [...document.querySelectorAll('.posbtn')].map(el => ({ el, value: +el.dataset.p })), onset: on });

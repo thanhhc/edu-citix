@@ -63,10 +63,21 @@ const TXT = {
     sVer: '测试版本', cMode: '难度', cVer: '版本', cItem: '图片', cCubes: '方块数', cChar: '汉字 · 复杂度', cAngle: '旋转角度（°）',
   },
 };
+// touch-screen wording
+(() => {
+  const sw = {
+    vi: [`bên trái → phím ${K(1)}, bên phải → phím ${K(2)} (hoặc bấm vào hình)`, 'chạm vào hình đó'],
+    en: [`left → key ${K(1)}, right → key ${K(2)} (or click the picture)`, 'tap that picture'],
+    zh: [`左边 → 按 ${K(1)}，右边 → 按 ${K(2)}（或点击图形）`, '点击该图形'],
+  };
+  Object.keys(sw).forEach(l => { TXT[l].body_t = p => TXT[l].body(p).split(sw[l][0]).join(sw[l][1]); });
+})();
 const testName = () => t(is3D ? 'name3d' : 'nameHz');
 const fmtC = x => (Math.round(x * 100) / 100).toLocaleString(LOCALE[LANG]);
 function modeCx(i) { const L = ITEMS[VER].slice(MODES[i].from - 1, MODES[i].to).map(o => o.C); return `${fmtC(Math.min(...L))}–${fmtC(Math.max(...L))} (${t('avg')} ${fmtC(mean(L))})`; }
-const pic = (src, vmin, tf = '') => `<div style="width:${vmin}vmin;height:${vmin}vmin;max-width:340px;max-height:340px;overflow:hidden;background:#fff;position:relative"><img src="${src}" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;transform:${tf || 'none'}" alt=""></div>`;
+// picture size: 25vmin on computers; on touch screens (iPad) as large as the screen allows, landscape or portrait
+const picDim = vmin => IS_TOUCH ? `${Math.round(Math.max(160, Math.min(innerWidth * 0.36, (innerHeight - 330) / 2.1, 380)))}px` : `${vmin}vmin`;
+const pic = (src, vmin, tf = '') => `<div style="width:${picDim(vmin)};height:${picDim(vmin)};max-width:380px;max-height:380px;overflow:hidden;background:#fff;position:relative"><img src="${src}" style="width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;transform:${tf || 'none'}" alt=""></div>`;
 
 async function trial(item, practice) {
   stage(`<div class="fix">+</div>`); await holdMs(CFG.fixMs);

@@ -15,6 +15,23 @@ Seven browser-based cognitive tests for research with older adults (50–70), in
 Each test has an intro screen (participant ID, language picker), practice with feedback, breaks, and a results screen with millisecond timings and CSV/JSON download.
 Everything runs in the browser; **no data is sent to any server**. Language can be preset with `?lang=vi|en|zh`.
 
+## iPad (touch) support – optimised for iPad Air 11" (M2)
+
+Tests detect touch screens automatically (override with `?input=touch` or `?input=keys`):
+
+- every answer can be given by tapping (Flanker shows large **← LEFT / RIGHT →** buttons in the bottom corners);
+  instructions switch to touch wording; RT is measured from the tap (`pointerdown`), same as mouse clicks;
+- pinch/double-tap zoom, text selection, long-press menus and page bounce are blocked during trials;
+- works in landscape (1180×820) and portrait (820×1180); Trail Making rotates its board in portrait,
+  Mental Rotation pictures are enlarged to fit the screen;
+- results are saved with the iPad share sheet (Save to Files / AirDrop / Mail).
+
+Recommended iPad set-up for testing sessions:
+1. Safari → Share → **Add to Home Screen**, then start the suite from that icon (full screen, no browser bars).
+2. Settings → Battery → **Low Power Mode off** (it limits the screen to 30 Hz, which matters for UFOV timing).
+3. Settings → Display & Brightness → **Auto-Lock: Never**; optionally Accessibility → **Guided Access** to lock the app.
+4. Hold the iPad in **landscape** for UFOV, Flanker and Trail Making.
+
 ## Project layout
 
 ```

@@ -13,7 +13,7 @@ const TXT = {
       <li>Bài bắt đầu với <b>3 chữ số</b>. Mỗi mức có 2 lượt. Nếu nhớ đúng ít nhất 1 lượt, dãy số sẽ dài thêm 1 số (tối đa 8 số). Nếu sai cả 2 lượt, bài test kết thúc.</li></ol>
       <p>Ví dụ: màn hình hiện <b>5</b> … <b>2</b> … <b>9</b> → bạn nhập <b>5 2 9</b>.</p>
       <p>Đầu tiên bạn sẽ <b>làm thử 1 lượt</b> (có báo đúng/sai).</p>`,
-    enter: 'Hãy nhập lại dãy số theo <u>đúng thứ tự</u>', del: '⌫ Xóa', done: '✓ Xong',
+    kbHint_t: '', enter: 'Hãy nhập lại dãy số theo <u>đúng thứ tự</u>', del: '⌫ Xóa', done: '✓ Xong',
     kbHint: `Có thể dùng bàn phím số, phím ${K('⌫')} để xóa, ${K('Enter')} để xác nhận.`, empty: '(chưa nhập)',
     prIntro: '<p>Hãy nhìn vào giữa màn hình và ghi nhớ các số.</p>', prOk: '✓ Đúng rồi!', prBad: p => `✗ Chưa đúng. Dãy số là: ${p.s}`,
     prEnd: p => `<p>Bây giờ bắt đầu <b>bài chính</b>. Sẽ không còn báo đúng/sai.</p><p>Giữa các mức có <b>${p.r} giây nghỉ</b>.</p>`,
@@ -29,7 +29,7 @@ const TXT = {
       <li>The test starts with <b>3 digits</b>. Each length has 2 trials. If you get at least 1 right, the sequence becomes 1 digit longer (up to 8). If both are wrong, the test ends.</li></ol>
       <p>Example: the screen shows <b>5</b> … <b>2</b> … <b>9</b> → you type <b>5 2 9</b>.</p>
       <p>First you will do <b>1 practice trial</b> (with feedback).</p>`,
-    enter: 'Type the digits back <u>in the same order</u>', del: '⌫ Delete', done: '✓ Done',
+    kbHint_t: '', enter: 'Type the digits back <u>in the same order</u>', del: '⌫ Delete', done: '✓ Done',
     kbHint: `You can use the number keys, ${K('⌫')} to delete and ${K('Enter')} to confirm.`, empty: '(nothing entered)',
     prIntro: '<p>Look at the centre of the screen and remember the digits.</p>', prOk: '✓ Correct!', prBad: p => `✗ Not correct. The sequence was: ${p.s}`,
     prEnd: p => `<p>Now the <b>main test</b> begins. There will be no more feedback.</p><p>There is a <b>${p.r}-second break</b> between levels.</p>`,
@@ -45,7 +45,7 @@ const TXT = {
       <li>测试从 <b>3 位数</b>开始，每个长度有 2 次。只要答对至少 1 次，数字串就增加 1 位（最多 8 位）；如果 2 次都答错，测试结束。</li></ol>
       <p>例如：屏幕显示 <b>5</b> … <b>2</b> … <b>9</b> → 您输入 <b>5 2 9</b>。</p>
       <p>首先进行 <b>1 次练习</b>（会提示对错）。</p>`,
-    enter: '请按<u>原顺序</u>输入数字', del: '⌫ 删除', done: '✓ 完成',
+    kbHint_t: '', enter: '请按<u>原顺序</u>输入数字', del: '⌫ 删除', done: '✓ 完成',
     kbHint: `也可以使用数字键，按 ${K('⌫')} 删除，按 ${K('Enter')} 确认。`, empty: '（尚未输入）',
     prIntro: '<p>请注视屏幕中央并记住数字。</p>', prOk: '✓ 正确！', prBad: p => `✗ 不正确。数字串是：${p.s}`,
     prEnd: p => `<p>现在开始<b>正式测试</b>，不再提示对错。</p><p>每级之间有 <b>${p.r} 秒休息</b>。</p>`,
@@ -69,10 +69,10 @@ function answer() {
     stage(`<div style="text-align:center">
       <div style="font-size:34px;font-weight:700;margin-bottom:14px">${t('enter')}</div>
       <div id="ans" style="min-height:110px;display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:22px"></div>
-      <div style="display:grid;grid-template-columns:repeat(3,130px);gap:14px;justify-content:center">
-        ${keys.map(k => `<button class="btn ${k === 'del' ? 'secondary' : ''}" data-k="${k}" style="min-height:96px;font-size:${k.length > 1 ? 26 : 46}px;padding:0">${k === 'del' ? t('del') : k === 'ok' ? t('done') : k}</button>`).join('')}
+      <div style="display:grid;grid-template-columns:repeat(3,min(150px,26vw));gap:16px;justify-content:center">
+        ${keys.map(k => `<button class="btn ${k === 'del' ? 'secondary' : ''}" data-k="${k}" style="min-height:100px;font-size:${k.length > 1 ? 26 : 46}px;padding:0">${k === 'del' ? t('del') : k === 'ok' ? t('done') : k}</button>`).join('')}
       </div>
-      <p class="sub" style="margin-top:16px">${t('kbHint')}</p></div>`);
+      ${t('kbHint') ? `<p class="sub" style="margin-top:16px">${t('kbHint')}</p>` : ''}</div>`);
     let v = '', firstKey = null; const onset = await nextFrame();
     const draw = () => { $('#ans').innerHTML = v ? v.split('').map(d => `<span style="display:inline-flex;width:80px;height:100px;align-items:center;justify-content:center;border:3px solid var(--ink);border-radius:12px;font-size:60px;font-weight:800;background:#fff">${d}</span>`).join('') : `<span class="sub">${t('empty')}</span>`; };
     draw();
