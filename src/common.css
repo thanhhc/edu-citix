@@ -107,3 +107,10 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 .hint,.topinfo{pointer-events:none}
 body.touch .hint{bottom:auto;top:18px}
 body.touch #stage .hint.keep{top:auto;bottom:22px}
+
+/* exit button (during a run) and its confirmation */
+#exitBtn{position:fixed;z-index:50;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));font:inherit;font-size:20px;font-weight:700;
+  min-height:52px;padding:6px 18px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+#exitDialog{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55);cursor:default}
+#exitDialog .card{max-width:760px;max-height:100%;overflow:auto}
+#msg{padding-top:80px}

@@ -69,7 +69,7 @@ const COMMON_TXT = {
     restOver: 'Hết giờ nghỉ. Khi sẵn sàng, hãy bấm nút hoặc nhấn phím Cách.', ready: 'Tôi đã sẵn sàng – Tiếp tục',
     getReady: 'Chuẩn bị…',
     estimate: p => `⏱ Thời gian dự kiến: <b>${p.e}</b>. Hãy ngồi thoải mái, cách màn hình khoảng một cánh tay, đeo kính (nếu có).`,
-    pidLabel: 'Mã người tham gia (do nghiên cứu viên nhập)', pidPh: 'VD: P01', fullscreen: '⛶ Toàn màn hình', startPractice: 'Bắt đầu làm thử',
+    pidLabel: 'Mã người tham gia (do nghiên cứu viên nhập)', pidPh: 'VD: P01', fullscreen: '⛶ Toàn màn hình', exit: '✕ Thoát', exitTitle: 'Thoát bài làm?', exitBody: 'Kết quả đang làm sẽ <b>bị xóa</b> và bài test quay lại màn hình đầu. Đồng hồ vẫn đang chạy.', exitStay: 'Tiếp tục làm bài', exitLeave: 'Thoát và làm lại', startPractice: 'Bắt đầu làm thử',
     checking: 'Đang kiểm tra màn hình…',
     rinfo: p => `Dành cho nghiên cứu viên: tần số quét màn hình đo được ≈ <b>${p.hz} Hz</b> (1 khung hình ≈ ${p.fm} ms). `,
     rwarn: 'Khuyến nghị dùng màn hình 60 Hz; thời lượng kích thích sẽ được quy đổi theo khung hình của màn hình này.',
@@ -97,7 +97,7 @@ const COMMON_TXT = {
     restOver: 'The break is over. When you are ready, click the button or press Space.', ready: "I'm ready – Continue",
     getReady: 'Get ready…',
     estimate: p => `⏱ Estimated time: <b>${p.e}</b>. Sit comfortably, about an arm's length from the screen, and wear your glasses if you use them.`,
-    pidLabel: 'Participant ID (entered by the researcher)', pidPh: 'e.g. P01', fullscreen: '⛶ Full screen', startPractice: 'Start practice',
+    pidLabel: 'Participant ID (entered by the researcher)', pidPh: 'e.g. P01', fullscreen: '⛶ Full screen', exit: '✕ Exit', exitTitle: 'Exit this test?', exitBody: 'The current results will be <b>discarded</b> and the test returns to the start screen. The clock is still running.', exitStay: 'Keep going', exitLeave: 'Exit and restart', startPractice: 'Start practice',
     checking: 'Checking the screen…',
     rinfo: p => `For the researcher: measured screen refresh rate ≈ <b>${p.hz} Hz</b> (1 frame ≈ ${p.fm} ms). `,
     rwarn: 'A 60 Hz screen is recommended; stimulus durations will be converted to the frames of this screen.',
@@ -125,7 +125,7 @@ const COMMON_TXT = {
     restOver: '休息结束。准备好后，请点击按钮或按空格键。', ready: '我准备好了 – 继续',
     getReady: '准备…',
     estimate: p => `⏱ 预计用时：<b>${p.e}</b>。请舒适地坐好，与屏幕保持约一臂距离，如需戴眼镜请戴上。`,
-    pidLabel: '被试编号（由研究人员填写）', pidPh: '例如：P01', fullscreen: '⛶ 全屏', startPractice: '开始练习',
+    pidLabel: '被试编号（由研究人员填写）', pidPh: '例如：P01', fullscreen: '⛶ 全屏', exit: '✕ 退出', exitTitle: '要退出测试吗？', exitBody: '本次结果将<b>被删除</b>，并返回开始界面。计时仍在进行。', exitStay: '继续测试', exitLeave: '退出并重新开始', startPractice: '开始练习',
     checking: '正在检测屏幕…',
     rinfo: p => `研究人员参考：屏幕刷新率约为 <b>${p.hz} Hz</b>（1 帧 ≈ ${p.fm} 毫秒）。`,
     rwarn: '建议使用 60 Hz 屏幕；刺激呈现时间将按本屏幕的帧数换算。',
@@ -155,7 +155,7 @@ function t(key, p = {}) {
 const S = {
   test: TEST_META.code, pid: '',
   startedISO: null, tSession: null, tMainStart: null, tMainEnd: null,
-  rests: [], frameMs: 1000 / 60, refreshHz: 60, running: false, suffix: '',
+  rests: [], interrupts: [], frameMs: 1000 / 60, refreshHz: 60, running: false, suffix: '',
 };
 
 /* ---------- screens ---------- */
@@ -164,9 +164,42 @@ function showScreen(id) {
   $('#stage').classList.remove('active');
   if (id === 'stage') $('#stage').classList.add('active'); else $('#' + id).classList.add('active');
   const tb = $('#topbar'); if (tb) tb.style.display = id === 'intro' ? 'flex' : 'none';
+  setExitVisible(S.running && (id === 'stage' || id === 'msg'));
   window.scrollTo(0, 0);
 }
 function stage(html) { const st = $('#stage'); st.innerHTML = html; if (!st.classList.contains('active')) showScreen('stage'); return st; }
+
+/* ---------- exit button: lets the researcher abandon a run and set it up again (works in full screen too) ---------- */
+let exitDialog = null;
+// taps on the button / dialog must never reach the tests' document-level response handlers
+const isolate = el => el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); });
+// while the dialog is open, keys must not be recorded as responses (capture phase runs before the tests' listeners)
+window.addEventListener('keydown', e => { if (exitDialog) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+function setExitVisible(show) {
+  let b = $('#exitBtn');
+  if (!b) {
+    if (!show) return;
+    b = document.createElement('button'); b.id = 'exitBtn'; b.type = 'button'; b.tabIndex = -1;
+    isolate(b); b.onclick = askExit; document.body.appendChild(b);
+  }
+  b.textContent = t('exit'); b.style.display = show ? 'block' : 'none';
+  if (!show) closeExitDialog();
+}
+function askExit() {
+  if (exitDialog) return;
+  const openedAt = now();
+  const d = exitDialog = document.createElement('div'); d.id = 'exitDialog';
+  d.innerHTML = `<div class="card" role="alertdialog" aria-modal="true"><h2>${t('exitTitle')}</h2><p>${t('exitBody')}</p>
+    <div class="row end"><button type="button" class="btn secondary" id="exitLeave">${t('exitLeave')}</button>
+    <button type="button" class="btn" id="exitStay">${t('exitStay')}</button></div></div>`;
+  isolate(d); document.body.appendChild(d);
+  d.querySelector('#exitStay').onclick = () => {
+    S.interrupts.push({ atMs: Math.round(openedAt - S.tSession), ms: Math.round(now() - openedAt) }); // kept in the JSON export
+    closeExitDialog();
+  };
+  d.querySelector('#exitLeave').onclick = () => { S.running = false; location.reload(); };
+}
+function closeExitDialog() { if (exitDialog) { exitDialog.remove(); exitDialog = null; } }
 
 /* ---------- beep ---------- */
 let _ac;
@@ -349,7 +382,7 @@ function renderResults({ name, stats, columns, rows, extra = '', summary = {}, t
   const meta = [{ key: '_pid', label: t('pid'), csv: () => S.pid }, { key: '_test', label: t('test'), csv: () => testCode() },
   { key: '_start', label: t('started'), csv: () => S.startedISO }, { key: '_lang', label: t('language'), csv: () => LANG }];
   const allStats = [{ k: t('pid'), v: esc(S.pid) }].concat(stats, timeStats());
-  const payload = { test: testCode(), testName: name, language: LANG, participant: S.pid, startedAt: S.startedISO, refreshHz: S.refreshHz, frameMs: r1(S.frameMs), time: tm, rests: S.rests, summary, trials: rows };
+  const payload = { test: testCode(), testName: name, language: LANG, participant: S.pid, startedAt: S.startedISO, refreshHz: S.refreshHz, frameMs: r1(S.frameMs), time: tm, rests: S.rests, interrupts: S.interrupts, summary, trials: rows };
   try { localStorage.setItem('result_' + fileStem(), JSON.stringify(payload)); } catch (e) { }
   const body = rows.map(r => `<tr class="${r._bad ? 'bad' : ''}">${columns.map(c => `<td>${c.fmt ? c.fmt(r) : esc(r[c.key])}</td>`).join('')}</tr>`).join('');
   $('#result').innerHTML = `<div class="card results-card">

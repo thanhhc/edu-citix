@@ -13,6 +13,8 @@ Seven browser-based cognitive tests for research with older adults (50–70), in
 | 7 | Mental Rotation – Chinese characters (3 versions) | `/tests/7-mrt-hanzi` |
 
 Each test has an intro screen (participant ID, language picker), practice with feedback, breaks, and a results screen with millisecond timings and CSV/JSON download.
+While a test is running, **✕ Exit** (top-left) abandons it after a confirmation and returns to the start screen; if the
+run is continued instead, the time the dialog was open is listed under `interrupts` in the JSON export.
 Everything runs in the browser; **no data is sent to any server**. Language can be preset with `?lang=vi|en|zh`.
 
 ## iPad (touch) support – optimised for iPad Air 11" (M2)

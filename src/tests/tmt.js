@@ -100,7 +100,7 @@ function runBoard(type, n, seed, practice) {
     const labels = labelsFor(type, n), pts = layout(n, seed).map(p => portrait ? { x: p.y, y: p.x } : p);
     const vw = portrait ? VB.h : VB.w, vh = portrait ? VB.w : VB.h;
     const seqTxt = type === 'A' ? '1 → 2 → 3 → 4 …' : '1 → A → 2 → B → 3 → C …';
-    stage(`<div style="position:fixed;top:0;left:0;right:0;height:96px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--line);background:var(--bg)">
+    stage(`<div style="position:fixed;top:0;left:0;right:0;height:96px;display:flex;align-items:center;justify-content:center;padding:0 150px;text-align:center;line-height:1.3;border-bottom:2px solid var(--line);background:var(--bg)">
         <div id="tmtHead" style="font-size:30px;font-weight:700">${practice ? t('prHead') : ''}${t('head')} <span style="color:var(--pri)">${seqTxt}</span></div></div>
       <svg id="board" viewBox="0 0 ${vw} ${vh}" style="position:fixed;top:104px;left:1vw;width:98vw;height:calc(100vh - 112px);height:calc(100dvh - 112px)" preserveAspectRatio="xMidYMid meet">
         <g id="lines"></g><g id="nodes">${pts.map((p, i) => `
