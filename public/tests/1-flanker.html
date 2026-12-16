@@ -179,7 +179,12 @@ document.addEventListener('DOMContentLoaded', () => { if (IS_TOUCH) document.bod
 document.addEventListener('touchmove', e => { if (e.touches.length > 1 || document.getElementById('stage')?.classList.contains('active')) e.preventDefault(); }, { passive: false });
 document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
 document.addEventListener('contextmenu', e => { if (document.getElementById('stage')?.classList.contains('active')) e.preventDefault(); });
+// iPadOS/iOS WebKit: in element fullscreen, repeated taps are mistaken for typing and Safari interrupts the test with
+// "It looks like you are typing while in full screen". The alert cannot be switched off from the page, so never enter
+// fullscreen there (full screen on iPad = open from the Home Screen icon).
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function goFullscreen() {
+  if (IS_IOS) return;
   const d = document.documentElement;
   if (document.fullscreenElement || document.webkitFullscreenElement) return;
   try { const r = (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d); if (r && r.catch) r.catch(() => { }); } catch (e) { }
@@ -408,13 +413,13 @@ function buildIntro(specFn) {
       <div class="field"><label for="pid">${t('pidLabel')}</label>
         <input id="pid" autocomplete="off" placeholder="${t('pidPh')}"></div>
       <div class="row">
-        <button class="btn secondary" id="fsBtn">${t('fullscreen')}</button>
+        ${IS_IOS ? '' : `<button class="btn secondary" id="fsBtn">${t('fullscreen')}</button>`}
         <button class="btn" id="startBtn">${t('startPractice')} ➜</button>
       </div>
       <div class="researcher" id="rinfo">${t('checking')}</div></div>`;
     Object.entries(keep).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
     $('#langSel').onchange = e => { setLang(e.target.value); render(); };
-    $('#fsBtn').onclick = goFullscreen;
+    if (!IS_IOS) $('#fsBtn').onclick = goFullscreen;
     showRinfo();
     bind();
   };

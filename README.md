@@ -24,6 +24,8 @@ Tests detect touch screens automatically (override with `?input=touch` or `?inpu
 - pinch/double-tap zoom, text selection, long-press menus and page bounce are blocked during trials;
 - works in landscape (1180×820) and portrait (820×1180); Trail Making rotates its board in portrait,
   Mental Rotation pictures are enlarged to fit the screen;
+- the browser Fullscreen API is **not** used on iPad/iPhone (no ⛶ button): Safari would interrupt tapping with an
+  "you are typing while in full screen" alert. Use the Home Screen icon below for full screen;
 - results are saved with the iPad share sheet (Save to Files / AirDrop / Mail).
 
 Recommended iPad set-up for testing sessions:
