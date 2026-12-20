@@ -114,3 +114,4 @@ body.touch #stage .hint.keep{top:auto;bottom:22px}
 #exitDialog{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55);cursor:default}
 #exitDialog .card{max-width:760px;max-height:100%;overflow:auto}
 #msg{padding-top:80px}
+a.btn{text-decoration:none}

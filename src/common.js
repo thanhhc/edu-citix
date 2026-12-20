@@ -363,7 +363,7 @@ function timeStats() {
 async function download(name, text, type) {
   const b = new Blob([text], { type });
   if (IS_TOUCH && navigator.canShare) { // iPad: share sheet → Save to Files / AirDrop / Mail
-    try { const f = new File([b], name, { type }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { const f = new File([b], name, { type }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
@@ -395,7 +395,9 @@ function renderResults({ name, stats, columns, rows, extra = '', summary = {}, t
     <div class="row">
       <button class="btn" id="dlCsv">${t('dlCsv')}</button>
       <button class="btn secondary" id="dlJson">${t('dlJson')}</button>
-      <button class="btn secondary small" id="again" style="margin-left:auto">${t('next')}</button>
+      <div class="row" style="margin-left:auto;flex-wrap:nowrap">
+        <button class="btn secondary small" id="again">${t('next')}</button>
+        <a class="btn secondary small" id="home" href="../index.html?lang=${LANG}">${t('exit')}</a></div>
     </div></div>`;
   showScreen('result');
   $('#dlCsv').onclick = () => download(fileStem() + '.csv', toCSV(rows, meta.concat(columns.map(c => ({ ...c, csv: c.csv || (r => r[c.key]) })))), 'text/csv;charset=utf-8');
